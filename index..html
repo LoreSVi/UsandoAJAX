@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AJAX</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 20px;
+        background-color: rgb(244, 236, 247);
+        text-align: center;
+      }
+      button {
+        padding: 20px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 60%;
+        background-color: rgb(232, 245, 44);
+      }
+      #resultado {
+        margin-top: 20px;
+        padding: 10px;
+        border: 1px solid rgb(232, 245, 44);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Ejemplo AJAX de datos</h1>
+    <button id="cargarDatos">Cargar chiste</button>
+    <div id="resultado">Aqui mostramos el chiste</div>
+
+    <script>
+      /*cargamos datos en variables*/
+      const boton = document.getElementById("cargarDatos");
+      const resultado = document.getElementById("resultado");
+      /*escucho el evento*/
+      boton.addEventListener("click", () => {
+        const url = "https://v2.jokeapi.dev/joke/Any?lang=es";
+
+        fetch(url)
+          .then((response) => {
+            if (!response.ok) {
+              throw new Errror("Error en la peticion");
+            }
+            return response.json();
+          })
+          .then((data) => {
+            resultado.innerHTML = `<h2>${data.setup}</h2><p>${data.delivery}</p>`;
+          })
+          .catch((error) => {
+            resultado.innerHTML = "Error al cargar los datos";
+          });
+      });
+    </script>
+  </body>
+</html>
